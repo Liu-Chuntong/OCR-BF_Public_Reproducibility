@@ -1,0 +1,41 @@
+{
+  "method": "MIR-BF",
+  "core": "measured concurrent power plus signed per-node risk price",
+  "selected_gain": {
+    "0": {
+      "350": 2.0,
+      "500": 8.0,
+      "650": 0.5
+    },
+    "1": {
+      "350": 2.0,
+      "500": 2.0,
+      "650": 0.5
+    }
+  },
+  "parameter_candidates": [
+    0.5,
+    2.0,
+    8.0
+  ],
+  "budgets_kw": [
+    350,
+    500,
+    650
+  ],
+  "targets": [
+    0.01,
+    0.02,
+    0.05
+  ],
+  "price_bounds_w_per_node": [
+    -400,
+    3000
+  ],
+  "initial_price_w_per_node": 50,
+  "monitor_s": 20,
+  "selection": "July-only selection by known power budget, shared across all targets; same rule for both methods",
+  "selection_loss": "mean(normalized restricted waiting + 5*relative risk error)",
+  "test_seen_before_design": true,
+  "confirmation_status": "Algorithm revision is exploratory; August onward was examined in the previous version."
+}

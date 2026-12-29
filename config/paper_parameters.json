@@ -1,0 +1,84 @@
+{
+  "primary_replay": {
+    "capacity_nodes": 980,
+    "monitor_interval_seconds": 20,
+    "candidate_window": 64,
+    "branch_and_bound_expansion_limit": 256,
+    "initial_margin_w_per_effective_node": 50,
+    "margin_bounds_w_per_effective_node": [-400, 3000],
+    "feedback_gain_by_budget_kw": {
+      "350": 2.0,
+      "500": 2.0,
+      "650": 0.5
+    },
+    "budgets_kw": [350, 500, 650],
+    "risk_targets": [0.01, 0.02, 0.05]
+  },
+  "table2_baselines": {
+    "DPB-BF": {
+      "candidate_window": 64,
+      "branch_and_bound_expansion_limit": 256,
+      "initial_margin_w_per_effective_node": 50,
+      "feedback_gain_by_budget_kw": {"350": 2.0, "500": 2.0, "650": 0.5}
+    },
+    "MIR-BF": {
+      "candidate_window": 64,
+      "branch_and_bound_expansion_limit": 256,
+      "initial_margin_w_per_effective_node": 50,
+      "feedback_gain_by_budget_kw": {"350": 2.0, "500": 2.0, "650": 0.5}
+    },
+    "GLOBAL-RC20": {
+      "window": 64,
+      "monitor_interval_seconds": 20,
+      "gain_by_budget_kw": {"350": 0.0005, "500": 0.008, "650": 0.002}
+    },
+    "SCAR-RC20": {
+      "window": 64,
+      "monitor_interval_seconds": 20,
+      "gain_by_budget_kw": {"350": 0.002, "500": 0.008, "650": 0.002}
+    },
+    "KS-Stretch": {
+      "queue_scan": "full",
+      "gaussian_multiplier_by_budget_kw_and_target": {
+        "350": {"0.01": 4.228712, "0.02": 3.956113, "0.05": 3.547218},
+        "500": {"0.01": 7.892384, "0.02": 7.619785, "0.05": 7.210890},
+        "650": {"0.01": 11.556056, "0.02": 11.283457, "0.05": 10.874562}
+      }
+    },
+    "EASY-Fixed": {
+      "window": 64,
+      "prediction_margin_ratio_by_budget_kw_and_target": {
+        "350": {"0.01": 0.55, "0.02": 0.45, "0.05": 0.30},
+        "500": {"0.01": 0.825, "0.02": 0.525, "0.05": 0.20},
+        "650": {"0.01": 0.475, "0.02": 0.35, "0.05": 0.10}
+      }
+    },
+    "EASY-Uncapped": {"window": 64, "power_admission_test": false}
+  },
+  "calibration": {
+    "start": "2020-07-01",
+    "end_exclusive": "2020-08-01",
+    "OCR-BF": {
+      "gain_multipliers": [0.25, 0.5, 1, 2, 4],
+      "expansion_limits": [64, 128, 256, 512, 1024],
+      "initial_prices_w_per_effective_node": [0, 25, 50, 100, 200]
+    },
+    "residual_calibration": {
+      "methods": ["GLOBAL-RC20", "SCAR-RC20"],
+      "gain_candidates": [0.0005, 0.002, 0.008],
+      "relative_risk_error_weight": 5,
+      "selection_scope": "one gain per method and budget, shared across all risk targets"
+    },
+    "KS-Stretch": {
+      "minimum_gaussian_multiplier": 0.5,
+      "singleton_budget_fraction": 0.999,
+      "reference_risk_target": 0.01
+    },
+    "EASY-Fixed": {
+      "minimum_margin_ratio": 0.100,
+      "maximum_margin_ratio": 0.825,
+      "margin_ratio_step": 0.025,
+      "guarded_target_fraction": 0.8
+    }
+  }
+}
